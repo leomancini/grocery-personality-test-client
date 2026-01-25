@@ -7,8 +7,21 @@ import { Title3D } from "./components/Title3D";
 import { saveCart, toggleCartItem, type CartState } from "./lib/cart";
 import { loadGroceryItems } from "./lib/items";
 
+// Preload all grocery images on app start
+function preloadImages(items: { imageUrl: string }[]) {
+  items.forEach((item) => {
+    const img = new Image();
+    img.src = item.imageUrl;
+  });
+}
+
 export function App() {
   const items = useMemo(() => loadGroceryItems(), []);
+
+  // Preload all images once on mount
+  useEffect(() => {
+    preloadImages(items);
+  }, [items]);
   const itemsById = useMemo(() => new Map(items.map((it) => [it.id, it])), [items]);
 
   const [cart, setCart] = useState<CartState>(() => ({}));
