@@ -7,11 +7,37 @@ import { Title3D } from "./components/Title3D";
 import { saveCart, toggleCartItem, type CartState } from "./lib/cart";
 import { loadGroceryItems } from "./lib/items";
 
+// All personality types for preloading
+const PERSONALITY_TYPES = [
+  "farmers-market-poet",
+  "aesthetic-nourisher",
+  "balanced-overthinker",
+  "caffeinated-visionary",
+  "chaos-chef",
+  "chill-gut-guru",
+  "cozy-carb-collector",
+  "culinary-maximalist",
+  "cultural-collector",
+  "fridge-curator",
+  "green-alchemist",
+  "indulgent-existenilist",
+  "label-philosopher",
+  "minimalist-forager",
+  "snack-theorist",
+  "time-traveler",
+];
+
 // Preload all grocery images on app start
 function preloadImages(items: { imageUrl: string }[]) {
   items.forEach((item) => {
     const img = new Image();
     img.src = item.imageUrl;
+  });
+
+  // Also preload personality card images
+  PERSONALITY_TYPES.forEach((type) => {
+    const img = new Image();
+    img.src = `${process.env.PUBLIC_URL || ""}/personality-cards/${type}.jpeg`;
   });
 }
 
