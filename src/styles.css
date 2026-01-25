@@ -1,0 +1,1049 @@
+:root {
+  color-scheme: light;
+  --bg0: #fff6ff;
+  --bg1: #f3f7ff;
+  --ink: #1d1b22;
+  --muted: rgba(29, 27, 34, 0.65);
+  --card: rgba(255, 255, 255, 0.78);
+  --stroke: rgba(29, 27, 34, 0.10);
+  --shadow: 0 10px 30px rgba(29, 27, 34, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Remove focus outlines/rings globally (including browser defaults). */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  background: linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  font-size: 18px;
+  color: var(--ink);
+  overflow-x: hidden; /* avoid horizontal page scroll from absolute-positioned icons */
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.noScroll {
+  overflow-y: hidden;
+}
+
+/* Fixed background layer (content scrolls above it) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(1200px 800px at 20% 10%, #ffe9fb, transparent 60%),
+    radial-gradient(900px 700px at 85% 30%, #e7f0ff, transparent 60%),
+    radial-gradient(900px 900px at 40% 85%, #eafff5, transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+.appShell {
+  min-height: 100%;
+}
+
+.content {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.title3dContainer {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  margin: 0 auto;
+  background: transparent;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.8s ease-in;
+}
+
+.title3dContainer.title3dLoaded {
+  opacity: 1;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(29, 27, 34, 0.10);
+}
+
+.btn:active {
+  transform: translateY(0px);
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, rgba(146, 96, 255, 0.92), rgba(64, 196, 255, 0.85));
+  border-color: rgba(29, 27, 34, 0.12);
+  color: white;
+  box-shadow: 0 10px 26px rgba(146, 96, 255, 0.25);
+}
+
+.btnGhost {
+  background: rgba(255, 255, 255, 0.60);
+}
+
+.btnLink {
+  border: none;
+  background: transparent;
+  padding: 8px 6px;
+  color: rgba(146, 96, 255, 0.95);
+  font-weight: 750;
+}
+
+.countBubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: rgba(29, 27, 34, 0.10);
+}
+
+/* Apple Watch-ish mashup */
+.mashupScroll {
+  width: 100%;
+  position: relative;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  will-change: opacity;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  padding-left: 34px;
+  padding-right: 34px;
+}
+
+.mashupReady {
+  opacity: 1;
+}
+
+.mashupHidden {
+  opacity: 0;
+}
+
+.mashupCanvas {
+  position: relative;
+  width: 100%;
+}
+
+.mashupIcon {
+  position: absolute;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  overflow: visible;
+  /* used for active mask */
+  --img: none;
+  transition: transform 140ms ease;
+  transform: translateZ(0);
+}
+
+.mashupIconActive {
+  cursor: pointer;
+}
+
+.mashupIcon:focus-visible {
+  outline: none;
+}
+
+.mashupImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none; /* prevents browser image-drag behavior and keeps interactions on the button */
+  user-select: none;
+  -webkit-user-drag: none;
+  /* drop-shadow is expensive on lots of elements; keep it light */
+  filter: drop-shadow(0 6px 10px rgba(29, 27, 34, 0.10));
+  transform: scale(1.08);
+  transition: transform 140ms ease;
+  transform-origin: center;
+}
+
+.mashupIcon:hover .mashupImg {
+  transform: scale(1.18);
+}
+
+/* When cart is full, "new" items (not currently in cart) should not animate on hover/press. */
+.mashupIconDisabled {
+  cursor: default;
+}
+
+.mashupIconDisabled:hover .mashupImg {
+  transform: scale(1.08);
+}
+
+.mashupIconDisabled:active {
+  transform: translateZ(0);
+}
+
+/* In cart: show gray "shape" silhouette using a mask fill */
+.mashupIconActive .mashupImg {
+  opacity: 0;
+}
+
+.mashupIconActive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(160, 160, 170, 0.92);
+  -webkit-mask-image: var(--img);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: var(--img);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  filter: drop-shadow(0 6px 10px rgba(29, 27, 34, 0.10));
+  transform: scale(1.08);
+  transform-origin: center;
+  transition: transform 140ms ease;
+  pointer-events: none;
+}
+
+.mashupIconActive:hover::before {
+  transform: scale(1.18);
+}
+
+/* Pressed state: shrink the whole icon while mouse/touch is held down (always springs back) */
+.mashupIcon:active {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mashupImg {
+    transition: none;
+  }
+  .mashupIconActive::before {
+    transition: none;
+  }
+  .mashupIcon {
+    transition: none;
+  }
+  .checkoutBtn {
+    transition: none;
+  }
+  .checkoutSpinner {
+    animation: none;
+  }
+  .checkoutModalOverlay,
+  .checkoutModalPanel {
+    animation: none;
+  }
+  .checkoutCard3dInner {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Cursor tooltip */
+.cursorTip {
+  position: fixed;
+  z-index: 5; /* under bottom fade (10) and cart UI (30) so it fades out near the bottom */
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(0);
+}
+
+.cursorTipOpen {
+  opacity: 1;
+}
+
+.cursorTipInner {
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 22px rgba(29, 27, 34, 0.14);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+
+@media (max-width: 560px) {
+  /* keep single, page-level scroll on mobile too */
+  .checkoutModalCartList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bottom dock container */
+.cartDockWrap {
+  position: fixed;
+  left: 50%;
+  bottom: env(safe-area-inset-bottom);
+  transform: translateX(-50%) translateY(0);
+  z-index: 30;
+  max-width: calc(100vw - 24px);
+  will-change: transform, opacity;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.instructionPill {
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #000;
+  pointer-events: none;
+  --instructionOffset: 0px;
+  will-change: transform, opacity;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.instructionPillEmpty {
+  --instructionOffset: -24px;
+}
+
+.instructionPillShow {
+  opacity: 1;
+  transform: translateY(var(--instructionOffset));
+}
+
+/* Drops down + fades out */
+.instructionPillHide {
+  opacity: 0;
+  transform: translateY(calc(22px + var(--instructionOffset)));
+}
+
+.cartDockWrap {
+  pointer-events: none;
+}
+
+.cartDockStack {
+  /* Let hover/move pass through the empty space around the dock/checkout so tooltips still work nearby. */
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+}
+
+.instructionText {
+  display: block;
+  animation: instructionSwap 200ms ease;
+}
+
+@keyframes instructionSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cartDockReveal {
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+  will-change: max-height, opacity, transform;
+  transition: max-height 260ms ease, opacity 220ms ease, transform 220ms ease, padding 220ms ease;
+}
+
+.cartDockRevealShow {
+  /* Add inner space so the cart dock's shadow isn't clipped by overflow: hidden */
+  /* Shadow is 0 14px 28px, so we need at least 28px padding on all sides */
+  /* Extra horizontal padding to prevent item shadows from being clipped */
+  padding: 32px 24px;
+  max-height: 320px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cartDockRevealHide {
+  max-height: 0px;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(22px);
+  pointer-events: none;
+}
+
+.checkoutBtn {
+  font: inherit;
+  border: none;
+  background: #000;
+  color: #fff;
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  transition: transform 140ms ease, box-shadow 120ms ease, background 120ms ease;
+  transform: scale(1.08);
+}
+
+.checkoutHitbox {
+  position: relative;
+  pointer-events: auto;
+}
+
+.checkoutBtn:hover {
+  transform: scale(1.18);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.26);
+}
+
+.checkoutBtn:active {
+  transform: scale(0.92);
+}
+
+.checkoutBtn:focus-visible {
+  outline: none;
+}
+
+/* Comes up + fades in */
+.cartDockShow {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.cartDockHide {
+  opacity: 0;
+  transform: translateX(-50%) translateY(22px);
+  pointer-events: none;
+}
+
+/* The actual dock still shrink-wraps its contents */
+.cartDock {
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.cartDockInner {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 28px rgba(29, 27, 34, 0.14);
+  max-width: calc(100vw - 48px);
+}
+
+.cartDockItems {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  max-width: calc(100vw - 24px);
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 16px 24px;
+  border-radius: 999px;
+}
+
+.cartDockItem {
+  width: 80px;
+  height: 80px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.cartDockX {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 900;
+  color: rgba(29, 27, 34, 0.85);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 14px rgba(29, 27, 34, 0.12);
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 140ms ease;
+}
+
+.cartDockItem:hover .cartDockX {
+  transform: scale(1.25);
+}
+
+.cartDockItem:active .cartDockX {
+  transform: scale(0.92);
+}
+
+.cartDockImg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 6px 10px rgba(29, 27, 34, 0.10));
+}
+
+.bottomFade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200px;
+  pointer-events: none; /* allow clicks to pass through the fade */
+  z-index: 10; /* under dock (30), over content */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 246, 255, 0) 0%,
+    rgba(255, 246, 255, 1) 70%,
+    rgba(255, 247, 255, 1) 100%
+  );
+}
+
+/* Drawer */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 12, 18, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  z-index: 20;
+}
+
+.scrimOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Large checkout modal */
+.checkoutModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80; /* over dock/drawer (30) */
+  background: rgba(14, 12, 18, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  /* Reduce "margin" around the modal (space is created by overlay padding). */
+  padding: max(12px, env(safe-area-inset-top)) 22px max(12px, env(safe-area-inset-bottom)) 22px;
+  will-change: opacity, backdrop-filter, -webkit-backdrop-filter;
+  animation: checkoutOverlayIn 240ms cubic-bezier(0.22, 0.75, 0.18, 1) both;
+}
+
+.checkoutModalPanel {
+  position: relative;
+  width: min(1100px, 94vw);
+  /* Needs to accommodate the 50%-size personality card (555×789). */
+  height: min(860px, 92vh);
+  max-height: 85vh;
+  max-height: 720px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  will-change: transform, opacity;
+  animation: checkoutPanelIn 320ms cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.checkoutModalClose {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  z-index: 1;
+}
+
+.checkoutModalClose.iconBtn {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  transform-origin: center;
+  transition: transform 120ms ease;
+}
+
+.checkoutModalClose.iconBtn:hover {
+  transform: scale(1.08);
+}
+
+.checkoutModalClose.iconBtn:active {
+  transform: scale(0.94);
+}
+
+.checkoutModalBody {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px;
+}
+
+.checkoutModalBodyLoading {
+  justify-content: center;
+}
+
+.checkoutModalBodyLoaded {
+  align-items: stretch;
+  padding: 0;
+}
+
+.checkoutModalContent {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 498px;
+  gap: 0px;
+  align-items: stretch;
+  min-height: 0; /* allow children to shrink inside fixed-height modal */
+  /* Let the card's shadow render; the panel itself clips at the outer edge. */
+}
+
+.checkoutModalLeft {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.checkoutModalRight {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 56px 28px 0;
+  min-height: 0; /* required for overflow to work inside flex/grid */
+  overflow: auto; /* don't let the right column force the modal taller */
+}
+
+.checkoutModalTitle {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 28px;
+}
+
+.checkoutModalDescription {
+  color: rgba(29, 27, 34, 0.70);
+  line-height: 1.35;
+  margin-bottom: 24px;
+}
+
+.checkoutModalCartList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkoutModalCartItem {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.checkoutModalCartThumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.checkoutModalCartName {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+}
+
+.checkoutModalLoading {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.checkoutSpinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 6px solid rgba(29, 27, 34, 0.14);
+  border-top-color: #000;
+  animation: checkoutSpin 900ms linear infinite;
+}
+
+.checkoutLoadingText {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.checkoutModalImage {
+  /* Fill the container exactly, matching the aspect ratio. */
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  /* Shadow is handled by the 3D container so it can be clipped safely. */
+  filter: none;
+}
+
+.checkoutCard3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 12%;
+  --txp: 0%;
+  --typ: 0%;
+  --shine: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 28px max(48px, 4vw); /* breathing room for shadow without changing modal padding */
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+  min-width: 256px;
+}
+
+.checkoutCard3dInner {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: 100%;
+  max-height: min(550px, 100%);
+  width: auto;
+  height: auto;
+  aspect-ratio: 1110 / 1578;
+  align-self: center;
+  border-radius: 26px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 120ms ease;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  background: white;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.22),
+    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.checkoutCard3dInner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(60% 70% at 50% 70%, rgba(0, 0, 0, 0.26), transparent 70%);
+  filter: blur(14px);
+  opacity: 0.22;
+  transform: translateZ(-1px) scale(1.032);
+  transform-origin: center;
+}
+
+.checkoutCard3dInner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      520px 380px at var(--gx) var(--gy),
+      rgba(255, 255, 255, calc(0.30 * var(--shine))),
+      rgba(255, 255, 255, calc(0.10 * var(--shine))) 40%,
+      transparent 68%
+    ),
+    /* Specular streak (more dramatic) */
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 255, 255, calc(0.08 * var(--shine))) 42%,
+      rgba(255, 255, 255, calc(0.22 * var(--shine))) 50%,
+      rgba(255, 255, 255, calc(0.07 * var(--shine))) 58%,
+      transparent 70%
+    ),
+    /* Foil shimmer stripes */
+    repeating-linear-gradient(
+      -20deg,
+      rgba(255, 255, 255, calc(0.02 * var(--shine))) 0px,
+      rgba(255, 255, 255, calc(0.02 * var(--shine))) 8px,
+      transparent 18px,
+      transparent 34px
+    ),
+    radial-gradient(
+      900px 600px at calc(100% - var(--gx)) calc(100% - var(--gy)),
+      rgba(0, 0, 0, calc(0.16 * var(--shine))),
+      transparent 70%
+    );
+  opacity: 0.62;
+  mix-blend-mode: overlay;
+  background-size: auto, 160% 160%, 220% 220%, auto;
+  background-position:
+    0 0,
+    calc(50% + var(--txp)) calc(45% + var(--typ)),
+    calc(50% - var(--txp)) calc(50% - var(--typ)),
+    0 0;
+  transform: translateZ(12px);
+}
+
+.checkoutCard3dInner img {
+  border-radius: inherit;
+}
+
+@keyframes checkoutOverlayIn {
+  from {
+    opacity: 0;
+    background: rgba(14, 12, 18, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    background: rgba(14, 12, 18, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@keyframes checkoutPanelIn {
+  from {
+    transform: translateY(14px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes checkoutSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Screen-reader only text */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 92vw);
+  height: 100%;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-left: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  transform: translateX(102%);
+  transition: transform 220ms ease;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.drawerOpen {
+  transform: translateX(0%);
+}
+
+.drawerHeader {
+  padding: 16px 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.drawerTitle {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.drawerSubtitle {
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.70);
+  cursor: pointer;
+}
+
+.drawerEmpty {
+  display: grid;
+  place-items: center;
+  padding: 26px;
+  text-align: center;
+  gap: 10px;
+}
+
+.cartList {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  overflow: auto;
+}
+
+.cartRow {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.55);
+  margin-bottom: 10px;
+}
+
+.cartThumbWrap {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(146, 96, 255, 0.08);
+  border: 1px solid rgba(146, 96, 255, 0.14);
+}
+
+.cartThumb {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.cartInfo {
+  display: grid;
+  gap: 6px;
+}
+
+.cartName {
+  font-weight: 750;
+}
+
+.qtyControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qtyPill {
+  min-width: 36px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.75);
+  font-weight: 800;
+}
+
+.drawerFooter {
+  padding: 14px 16px;
+  border-top: 1px solid var(--stroke);
+  display: grid;
+  gap: 10px;
+}
+
+
