@@ -68,7 +68,7 @@ interface PersonalityResponse {
 }
 
 // Production API URL, falls back to localhost for development
-const API_URL = process.env.REACT_APP_API_URL || "https://grocery-personality-test-server.noshado.ws";
+const API_URL = import.meta.env.REACT_APP_API_URL || "https://grocery-personality-test-server.noshado.ws";
 
 function formatPersonalityType(type: string): string {
   return type
@@ -90,7 +90,7 @@ export function CheckoutModal({ open, cart, itemsById, onClose }: CheckoutModalP
   // Get image URL based on personality type
   const imageUrl = useMemo(() => {
     if (!personality?.personalityType) return null;
-    return `${process.env.PUBLIC_URL || ""}/personality-cards/${personality.personalityType}.jpeg`;
+    return `${import.meta.env.BASE_URL.replace(/\/$/, "")}/personality-cards/${personality.personalityType}.jpeg`;
   }, [personality]);
 
   const cartItems = useMemo(

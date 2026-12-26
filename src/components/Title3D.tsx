@@ -4,7 +4,7 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import * as THREE from "three";
 
 // Use public folder path for GLB file
-const gltfUrl = `${process.env.PUBLIC_URL || ""}/text/title.glb`;
+const gltfUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/text/title.glb`;
 
 function TitleModel({ onLoaded }: { onLoaded: () => void }) {
   const { scene } = useGLTF(gltfUrl);

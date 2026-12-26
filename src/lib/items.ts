@@ -175,7 +175,7 @@ export function loadGroceryItems(): GroceryItem[] {
   const items = GROCERY_ITEM_IDS.map((id) => ({
     id,
     name: prettyNameFromId(id),
-    imageUrl: `${process.env.PUBLIC_URL || ""}/grocery-items/${id}.png`,
+    imageUrl: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/grocery-items/${id}.png`,
   }));
 
   // Sort stable so UI doesn't shuffle on refresh unless user chooses "Random"
@@ -207,5 +207,5 @@ export function getPersonalityCardUrl(personalityType: string): string | null {
   if (!PERSONALITY_TYPES.includes(personalityType)) {
     return null;
   }
-  return `${process.env.PUBLIC_URL || ""}/personality-cards/${personalityType}.jpeg`;
+  return `${import.meta.env.BASE_URL.replace(/\/$/, "")}/personality-cards/${personalityType}.jpeg`;
 }

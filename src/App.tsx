@@ -37,7 +37,7 @@ function preloadImages(items: { imageUrl: string }[]) {
   // Also preload personality card images
   PERSONALITY_TYPES.forEach((type) => {
     const img = new Image();
-    img.src = `${process.env.PUBLIC_URL || ""}/personality-cards/${type}.jpeg`;
+    img.src = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/personality-cards/${type}.jpeg`;
   });
 }
 
